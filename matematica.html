@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncionaMente - Matemática</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Source Sans 3", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      #app-wrapper {
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .font-body {
+        font-family: "Source Sans 3", sans-serif;
+      }
+
+      #app-wrapper::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      #app-wrapper::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #app-wrapper::-webkit-scrollbar-thumb {
+        background: #c7b299;
+        border-radius: 4px;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .activity-full:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .login-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+
+      .login-container.hidden {
+        display: none;
+      }
+
+      .login-box {
+        background: #fffdf8;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .answer-box {
+        min-height: 60px;
+        border: 2px dashed #c7b299;
+        border-radius: 8px;
+        background: #fafaf8;
+      }
+
+      .exercise-section {
+        background: #f5eed9;
+        border-left: 4px solid #8b6914;
+        padding: 12px;
+        border-radius: 4px;
+        margin: 12px 0;
+      }
+
+      .btn-primary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139, 105, 20, 0.3);
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+
+        * {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        html,
+        body,
+        #app-wrapper {
+          background: white !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        main {
+          max-width: 100% !important;
+          padding: 0 15mm !important;
+        }
+
+        .activity-full {
+          page-break-inside: avoid !important;
+          margin-bottom: 10mm !important;
+          padding: 10mm !important;
+          border: 1px solid #ddd !important;
+        }
+
+        .activity-full h3 {
+          font-size: 13pt !important;
+          margin-bottom: 5mm !important;
+        }
+
+        .activity-full p,
+        .font-body {
+          font-size: 10pt !important;
+          margin-bottom: 2mm !important;
+        }
+
+        .exercise-section {
+          margin: 5mm 0 !important;
+          padding: 5mm !important;
+        }
+
+        .answer-box {
+          min-height: 25mm !important;
+          margin: 4mm 0 !important;
+        }
+
+        header {
+          margin-bottom: 15mm !important;
+        }
+
+        button {
+          display: none !important;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.17"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body class="h-full">
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container">
+      <div class="login-box">
+        <div class="text-center mb-6">
+          <span class="text-5xl block mb-3">🔐</span>
+          <h2 class="font-display text-2xl font-bold" style="color: #2c1810">
+            Acesso ao Pacote
+          </h2>
+          <p class="font-body text-sm mt-2" style="color: #8b6914">
+            Matemática
+          </p>
+        </div>
+        <p class="font-body text-sm mb-6" style="color: #4a3728">
+          Digite a senha fornecida após a compra para acessar este pacote.
+        </p>
+        <div class="mb-4">
+          <label
+            for="password-input"
+            class="font-body text-sm font-semibold block mb-2"
+            style="color: #2c1810"
+            >Senha:</label
+          >
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Digite a senha"
+            class="w-full px-4 py-3 rounded-lg border-2 font-body text-sm"
+            style="border-color: #e8d5b5; background: #fafaf8"
+          />
+        </div>
+        <button
+          id="btn-login"
+          class="btn-primary w-full py-3 rounded-lg font-body font-semibold mb-3"
+          style="background: #8b6914; color: #fff"
+        >
+          ✓ Acessar
+        </button>
+        <button
+          onclick="goHome()"
+          class="w-full py-3 rounded-lg font-body font-semibold"
+          style="background: #e8d5b5; color: #2c1810"
+        >
+          ← Voltar
+        </button>
+        <p class="font-body text-xs text-center mt-4" style="color: #6b5540">
+          Não tem acesso?
+          <a
+            href="#"
+            id="btn-buy"
+            style="color: #8b6914; font-weight: bold; text-decoration: none"
+            >Comprar agora</a
+          >
+        </p>
+      </div>
+    </div>
+    <!-- MAIN CONTENT (Hidden until login) -->
+    <div
+      id="app-wrapper"
+      class="h-full w-full overflow-auto hidden"
+      style="background: #f7f3ec"
+    >
+      <!-- HEADER -->
+      <header
+        class="sticky top-0 z-40 w-full no-print"
+        style="background: #2c1810; border-bottom: 2px solid #8b6914"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <a href="index.html" style="text-decoration: none">
+              <div class="flex items-center gap-2">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style="background: #8b6914"
+                >
+                  <span class="text-lg">🧠</span>
+                </div>
+                <div>
+                  <span
+                    class="font-display text-lg font-bold"
+                    style="color: #e8d5b5"
+                    >FuncionaMente</span
+                  >
+                  <p class="font-body text-xs" style="color: #c7b299">
+                    Matemática
+                  </p>
+                </div>
+              </div></a
+            >
+          </div>
+          <button
+            id="btn-print"
+            class="px-4 py-2 rounded-lg font-body text-sm font-semibold"
+            style="background: #8b6914; color: #fff"
+          >
+            🖨️ Imprimir PDF
+          </button>
+        </div>
+      </header>
+      <main class="max-w-6xl mx-auto px-4 py-8" role="main">
+        <div class="mb-8">
+          <h1
+            class="font-display text-3xl font-bold mb-2"
+            style="color: #2c1810"
+          >
+            Pacote Matemática
+          </h1>
+          <p class="font-body text-lg" style="color: #8b6914">
+            Números, Operações e Cálculos Funcionais
+          </p>
+          <p class="font-body text-sm mt-2" style="color: #6b5540">
+            15 atividades adaptadas alinhadas à BNCC
+          </p>
+        </div>
+        <div class="activity-container space-y-6 mb-6">
+          <!-- Atividade 1 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 1: Reconhecimento de Números de 0 a 10
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT101, EM13MAT102 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🔢 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Escreva o número correspondente:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ●●●●● = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ●●●●●●●●● = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ●●● = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ●●●●●●●●●● = __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ● = __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Bolinhas, dedos, objetos | ✓ Adaptação: Use materiais
+              concretos
+            </p>
+          </div>
+          <!-- Atividade 2 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 2: Contagem Funcional - Dinheiro
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT103, EM13MAT104 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                💵 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Conte o dinheiro:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  R$ 1,00 + R$ 1,00 + R$ 1,00 = R$ __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  R$ 5,00 + R$ 2,00 = R$ __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  R$ 10,00 - R$ 3,00 = R$ __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  R$ 2,00 + R$ 2,00 + R$ 1,00 = R$ __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Dinheiro de brinquedo | ✓ Adaptação: Use cédulas
+              grandes
+            </p>
+          </div>
+          <!-- Atividade 3 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 3: Adição Simples (0-10)
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT105, EM13MAT106 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ➕ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Faça as contas:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  2 + 3 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  4 + 2 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  5 + 1 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  3 + 3 = __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  1 + 1 = __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Blocos, bolinhas, dedos | ✓ Adaptação: Conte nos dedos
+            </p>
+          </div>
+          <!-- Atividade 4 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 4: Subtração Simples (0-10)
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT105, EM13MAT107 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ➖ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Faça as contas de subtração:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  5 - 2 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  6 - 3 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  4 - 1 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  7 - 2 = __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  8 - 4 = __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Blocos, bolinhas | ✓ Adaptação: Retire físicos e conte
+            </p>
+          </div>
+          <!-- Atividade 5 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 5: Reconhecimento de Formas Geométricas
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT201, EM13MAT202 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🔺 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue cada forma ao seu nome:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ⭕ _____ a) Retângulo
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ⬜ _____ b) Círculo
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  🔺 _____ c) Triângulo
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ▭ _____ d) Quadrado
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Formas geométricas coloridas | ✓ Adaptação: Deixe
+              tocar as formas
+            </p>
+          </div>
+          <!-- Atividade 6 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 6: Comparação de Tamanho e Quantidade
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT203, EM13MAT204 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📊 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete com MAIOR, MENOR ou IGUAL:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  3 é __________ que 5
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  7 é __________ que 7
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  2 é __________ que 8
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  6 é __________ que 4
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  5 é __________ que 5
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Conjuntos de objetos | ✓ Adaptação: Compare tamanhos
+              reais
+            </p>
+          </div>
+          <!-- Atividade 7 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 7: Sequência Numérica
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT108, EM13MAT109 |
+              <strong>Tempo:</strong> 20-25 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📈 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete a sequência:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  1, 2, 3, __, 5
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  5, 6, __, 8, 9
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  2, 4, 6, __, 10
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  10, 9, 8, __, 6
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  3, 6, 9, __, 15
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Fita numérica | ✓ Adaptação: Use cartões numerados
+            </p>
+          </div>
+          <!-- Atividade 8 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 8: Multiplicação Funcional - Grupos
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT110, EM13MAT111 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ✖️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Faça os grupos e conte:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  2 grupos de 3 = 2 × 3 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  3 grupos de 2 = 3 × 2 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  4 grupos de 2 = 4 × 2 = __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  2 grupos de 5 = 2 × 5 = __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  3 grupos de 3 = 3 × 3 = __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos em grupos | ✓ Adaptação: Faça grupos com
+              pessoas
+            </p>
+          </div>
+          <!-- Atividade 9 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 9: Divisão Simples - Repartir
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT112, EM13MAT113 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ➗ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Divida igualmente:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  6 biscoitos para 2 pessoas = 6 ÷ 2 = __________ cada
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  8 doces para 4 pessoas = 8 ÷ 4 = __________ cada
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  10 balas para 5 pessoas = 10 ÷ 5 = __________ cada
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  9 maçãs para 3 pessoas = 9 ÷ 3 = __________ cada
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  12 lápis para 3 crianças = 12 ÷ 3 = __________ cada
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos reais para distribuir | ✓ Adaptação: Distribua
+              de verdade
+            </p>
+          </div>
+          <!-- Atividade 10 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 10: Medidas de Comprimento - Comparação
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT301, EM13MAT302 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📏 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete comparando tamanhos:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  A mesa é __________ que a caneta (maior/menor)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Seu pé é __________ que sua mão (maior/menor)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  A sala é __________ que a caixa (maior/menor)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Um lápis é __________ que um livro (maior/menor)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Seu braço é __________ que sua mão (maior/menor)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos para medir | ✓ Adaptação: Meça com
+              barbante/passo
+            </p>
+          </div>
+          <!-- Atividade 11 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 11: Tempo - Horas do Dia
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT303, EM13MAT304 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ⏰ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue a atividade à hora do dia:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Acordar _____ a) 12:00 (meio-dia)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Almoço _____ b) 07:00 (manhã)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Escola _____ c) 19:00 (noite)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Dormir _____ d) 08:00 (manhã)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Jantar _____ e) 22:00 (noite)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Relógio de parede, cartões | ✓ Adaptação: Observe hora
+              no relógio
+            </p>
+          </div>
+          <!-- Atividade 12 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 12: Padrões e Regularidades
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT305, EM13MAT306 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🔄 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete o padrão:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  🔴 🟢 🔴 🟢 🔴 ____
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ⬜ ⬜ ⭕ ⬜ ⬜ ____
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  1, 2, 1, 2, 1, ____
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  🔺 🔺 ⭕ 🔺 🔺 ____
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  A, B, A, B, A, ____
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Formas coloridas | ✓ Adaptação: Use objetos para criar
+              padrão
+            </p>
+          </div>
+          <!-- Atividade 13 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 13: Problemas Simples de Adição
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT114, EM13MAT115 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📖 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Resolva os problemas:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>1.</strong> Maria tem 3 maçãs. Seu primo deu 2 maçãs.
+                  Quantas maçãs tem no total?
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>2.</strong> João tinha 5 bolinhas. Ganhou mais 4.
+                  Quantas bolinhas tem agora?
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>3.</strong> Você tem 2 livros. Sua mãe comprou 3
+                  livros. Quantos livros você tem ao todo?
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos para representar | ✓ Adaptação: Use situações
+              reais
+            </p>
+          </div>
+          <!-- Atividade 14 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 14: Problemas Simples de Subtração
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT114, EM13MAT116 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📖 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Resolva os problemas:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>1.</strong> Lucas tinha 7 balas. Comeu 2. Quantas
+                  balas sobraram?
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>2.</strong> Você tinha 10 reais. Gastou 3 reais.
+                  Quanto dinheiro sobrou?
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>3.</strong> Ana tinha 6 brinquedos. Deu 2 para sua
+                  prima. Quantos brinquedos sobraram?
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Resposta: __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos para representar | ✓ Adaptação: Retire objetos
+              da mesa
+            </p>
+          </div>
+          <!-- Atividade 15 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 15: Gráficos Simples - Contagem Visual
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13MAT401, EM13MAT402 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📊 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Observe o gráfico e responda:
+              </p>
+              <div
+                style="
+                  background: #fff;
+                  padding: 12px;
+                  border-radius: 6px;
+                  margin-bottom: 12px;
+                "
+              >
+                <p
+                  class="font-body text-sm mb-2"
+                  style="color: #2c1810; text-align: center"
+                >
+                  <strong>Frutas Favoritas</strong>
+                </p>
+                <p class="font-body text-sm mb-1" style="color: #2c1810">
+                  🍎 🍎 🍎 🍎 🍎
+                </p>
+                <p class="font-body text-sm mb-1" style="color: #2c1810">
+                  🍌 🍌 🍌
+                </p>
+                <p class="font-body text-sm mb-1" style="color: #2c1810">
+                  🍊 🍊 🍊 🍊
+                </p>
+              </div>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>1. Quantas pessoas gostam de maçã?</strong> __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>2. Qual fruta tem menos votos?</strong> __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>3. Quantas pessoas gostam de laranja?</strong>
+                  __________
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong>4. Qual é a fruta preferida?</strong> __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Gráficos pictóricos | ✓ Adaptação: Faça gráfico com a
+              turma
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      // Configuração de senha para este pacote
+      const PACKAGE_PASSWORD = "matematica2024"; // Mude para uma senha forte!
+      const KIWIFY_LINK = "https://kiwify.com.br/seu-link-matematica"; // Coloque o link real do Kiwify
+
+      // Verifica se está autenticado ao carregar a página
+      function checkAuth() {
+        const isAuthenticated = sessionStorage.getItem("auth-matematica");
+        if (isAuthenticated === "true") {
+          showContent();
+        }
+      }
+
+      function showContent() {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app-wrapper").classList.remove("hidden");
+      }
+
+      function hideContent() {
+        document.getElementById("login-screen").classList.remove("hidden");
+        document.getElementById("app-wrapper").classList.add("hidden");
+      }
+
+      function goHome() {
+        window.location.href = "index.html";
+      }
+
+      document.getElementById("btn-login").addEventListener("click", () => {
+        const password = document.getElementById("password-input").value;
+        if (password === PACKAGE_PASSWORD) {
+          sessionStorage.setItem("auth-matematica", "true");
+          showContent();
+        } else {
+          alert("Senha incorreta! Tente novamente.");
+          document.getElementById("password-input").value = "";
+        }
+      });
+
+      document
+        .getElementById("password-input")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            document.getElementById("btn-login").click();
+          }
+        });
+
+      document.getElementById("btn-buy").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.open(KIWIFY_LINK, "_blank");
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Bloqueia impressão se não estiver autenticado
+      window.addEventListener("beforeprint", () => {
+        const isAuthenticated = sessionStorage.getItem("auth-matematica");
+        if (isAuthenticated !== "true") {
+          alert("Você precisa estar autenticado para imprimir!");
+          return false;
+        }
+      });
+
+      // Verifica autenticação ao carregar
+      checkAuth();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9cc8170e1457ca62',t:'MTc3MDg1NzQwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

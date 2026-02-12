@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncionaMente - Pacotes Educacionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Source Sans 3", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      #app-wrapper {
+        height: 100%;
+        overflow-y: auto;
+        background: linear-gradient(135deg, #f7f3ec 0%, #f0e8d8 100%);
+      }
+
+      .font-display {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .font-body {
+        font-family: "Source Sans 3", sans-serif;
+      }
+
+      #app-wrapper::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      #app-wrapper::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #app-wrapper::-webkit-scrollbar-thumb {
+        background: #c7b299;
+        border-radius: 4px;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .package-card {
+        transition: all 0.3s ease;
+        background: #fffdf8;
+        border: 2px solid #e8d5b5;
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .package-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #8b6914, #c7b299);
+      }
+
+      .package-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(139, 105, 20, 0.15);
+        border-color: #8b6914;
+      }
+
+      .package-icon {
+        font-size: 56px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .package-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #2c1810;
+      }
+
+      .package-subtitle {
+        font-size: 14px;
+        color: #8b6914;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+
+      .package-description {
+        font-size: 14px;
+        color: #6b5540;
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .activity-count {
+        display: inline-block;
+        background: #f5eed9;
+        color: #8b6914;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .btn-access {
+        display: inline-block;
+        background: #8b6914;
+        color: #fff;
+        padding: 12px 32px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-access:hover {
+        background: #6b5410;
+        transform: scale(1.05);
+      }
+
+      .header-section {
+        text-align: center;
+        margin-bottom: 48px;
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .header-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .logo-icon {
+        width: 56px;
+        height: 56px;
+        background: #8b6914;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+      }
+
+      .header-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #2c1810;
+        margin: 0;
+      }
+
+      .header-subtitle {
+        font-size: 18px;
+        color: #8b6914;
+        margin-top: 8px;
+      }
+
+      .header-description {
+        font-size: 16px;
+        color: #6b5540;
+        margin-top: 16px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+      }
+
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 32px;
+        margin-bottom: 48px;
+      }
+
+      .package-card:nth-child(1) {
+        animation: fadeInUp 0.6s ease-out 0.1s forwards;
+        opacity: 0;
+      }
+
+      .package-card:nth-child(2) {
+        animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        opacity: 0;
+      }
+
+      .package-card:nth-child(3) {
+        animation: fadeInUp 0.6s ease-out 0.3s forwards;
+        opacity: 0;
+      }
+
+      .footer-section {
+        text-align: center;
+        padding: 24px;
+        border-top: 1px solid #e8d5b5;
+        color: #6b5540;
+        font-size: 14px;
+        margin-top: 32px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: #8b6914;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 12px;
+      }
+
+      @media (max-width: 768px) {
+        .header-title {
+          font-size: 32px;
+        }
+
+        .header-subtitle {
+          font-size: 16px;
+        }
+
+        .packages-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .package-card {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.17"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body class="h-full">
+    <div id="app-wrapper" class="h-full w-full overflow-auto">
+      <main class="max-w-6xl mx-auto px-4 py-16" role="main">
+        <!-- HEADER -->
+        <div class="header-section">
+          <div class="header-logo">
+            <div class="logo-icon">🧠</div>
+            <div>
+              <h1 class="header-title">FuncionaMente</h1>
+              <p class="header-subtitle">Pacotes Educacionais</p>
+            </div>
+          </div>
+          <p class="header-description">
+            Atividades práticas e funcionais para alunos com transtornos do
+            neurodesenvolvimento, alinhadas à BNCC com suporte pedagógico
+            completo.
+          </p>
+        </div>
+        <!-- PACKAGES GRID -->
+        <div class="packages-grid">
+          <!-- PORTUGUÊS -->
+          <a href="portugues.html" style="text-decoration: none">
+            <div class="package-card">
+              <span class="package-icon">📚</span>
+              <h2 class="package-title">Português</h2>
+              <p class="package-subtitle">Leitura, Escrita e Comunicação</p>
+              <div class="activity-count">12 atividades</div>
+              <p class="package-description">
+                Desenvolva habilidades de leitura, escrita e comunicação com
+                atividades adaptadas e motivadoras.
+              </p>
+              <div class="badge">BNCC Alinhado</div>
+              <button class="btn-access" style="margin-top: 16px">
+                Acessar Pacote →
+              </button>
+            </div></a
+          >
+          <!-- MATEMÁTICA -->
+          <a href="matematica.html" style="text-decoration: none">
+            <div class="package-card">
+              <span class="package-icon">🔢</span>
+              <h2 class="package-title">Matemática</h2>
+              <p class="package-subtitle">Números, Operações e Cálculos</p>
+              <div class="activity-count">15 atividades</div>
+              <p class="package-description">
+                Aprenda matemática de forma funcional e prática, conectada ao
+                dia a dia.
+              </p>
+              <div class="badge">BNCC Alinhado</div>
+              <button class="btn-access" style="margin-top: 16px">
+                Acessar Pacote →
+              </button>
+            </div></a
+          >
+          <!-- CIÊNCIAS -->
+          <a href="ciencias.html" style="text-decoration: none">
+            <div class="package-card">
+              <span class="package-icon">🔬</span>
+              <h2 class="package-title">Ciências</h2>
+              <p class="package-subtitle">Corpo, Saúde e Ambiente</p>
+              <div class="activity-count">18 atividades</div>
+              <p class="package-description">
+                Explore o corpo humano, saúde e meio ambiente com experimentação
+                e prática.
+              </p>
+              <div class="badge">BNCC Alinhado</div>
+              <button class="btn-access" style="margin-top: 16px">
+                Acessar Pacote →
+              </button>
+            </div></a
+          >
+        </div>
+        <!-- FOOTER -->
+        <div class="footer-section">
+          <p style="margin: 0">
+            💡 <strong>Dica:</strong> Cada pacote está protegido por senha. Você
+            receberá a senha após a compra no Kiwify.
+          </p>
+          <p style="margin: 12px 0 0 0; font-size: 12px">
+            © 2024 FuncionaMente | Educação Inclusiva e Funcional
+          </p>
+        </div>
+      </main>
+    </div>
+    <script>
+      // Limpa autenticação ao voltar à home
+      window.addEventListener("load", () => {
+        // Opcional: remover autenticação anterior ao voltar
+        // sessionStorage.removeItem('auth-portugues');
+        // sessionStorage.removeItem('auth-matematica');
+        // sessionStorage.removeItem('auth-ciencias');
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9cc81bf9079f6d60',t:'MTc3MDg1NzYwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncionaMente - Ciências</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Source Sans 3", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      #app-wrapper {
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .font-body {
+        font-family: "Source Sans 3", sans-serif;
+      }
+
+      #app-wrapper::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      #app-wrapper::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #app-wrapper::-webkit-scrollbar-thumb {
+        background: #c7b299;
+        border-radius: 4px;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .activity-full:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .login-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+
+      .login-container.hidden {
+        display: none;
+      }
+
+      .login-box {
+        background: #fffdf8;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .answer-box {
+        min-height: 60px;
+        border: 2px dashed #c7b299;
+        border-radius: 8px;
+        background: #fafaf8;
+      }
+
+      .exercise-section {
+        background: #f5eed9;
+        border-left: 4px solid #8b6914;
+        padding: 12px;
+        border-radius: 4px;
+        margin: 12px 0;
+      }
+
+      .btn-primary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139, 105, 20, 0.3);
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+
+        * {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        html,
+        body,
+        #app-wrapper {
+          background: white !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        main {
+          max-width: 100% !important;
+          padding: 0 15mm !important;
+        }
+
+        .activity-full {
+          page-break-inside: avoid !important;
+          margin-bottom: 10mm !important;
+          padding: 10mm !important;
+          border: 1px solid #ddd !important;
+        }
+
+        .activity-full h3 {
+          font-size: 13pt !important;
+          margin-bottom: 5mm !important;
+        }
+
+        .activity-full p,
+        .font-body {
+          font-size: 10pt !important;
+          margin-bottom: 2mm !important;
+        }
+
+        .exercise-section {
+          margin: 5mm 0 !important;
+          padding: 5mm !important;
+        }
+
+        .answer-box {
+          min-height: 25mm !important;
+          margin: 4mm 0 !important;
+        }
+
+        header {
+          margin-bottom: 15mm !important;
+        }
+
+        button {
+          display: none !important;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.17"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body class="h-full">
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container">
+      <div class="login-box">
+        <div class="text-center mb-6">
+          <span class="text-5xl block mb-3">🔐</span>
+          <h2 class="font-display text-2xl font-bold" style="color: #2c1810">
+            Acesso ao Pacote
+          </h2>
+          <p class="font-body text-sm mt-2" style="color: #8b6914">Ciências</p>
+        </div>
+        <p class="font-body text-sm mb-6" style="color: #4a3728">
+          Digite a senha fornecida após a compra para acessar este pacote.
+        </p>
+        <div class="mb-4">
+          <label
+            for="password-input"
+            class="font-body text-sm font-semibold block mb-2"
+            style="color: #2c1810"
+            >Senha:</label
+          >
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Digite a senha"
+            class="w-full px-4 py-3 rounded-lg border-2 font-body text-sm"
+            style="border-color: #e8d5b5; background: #fafaf8"
+          />
+        </div>
+        <button
+          id="btn-login"
+          class="btn-primary w-full py-3 rounded-lg font-body font-semibold mb-3"
+          style="background: #8b6914; color: #fff"
+        >
+          ✓ Acessar
+        </button>
+        <button
+          onclick="goHome()"
+          class="w-full py-3 rounded-lg font-body font-semibold"
+          style="background: #e8d5b5; color: #2c1810"
+        >
+          ← Voltar
+        </button>
+        <p class="font-body text-xs text-center mt-4" style="color: #6b5540">
+          Não tem acesso?
+          <a
+            href="#"
+            id="btn-buy"
+            style="color: #8b6914; font-weight: bold; text-decoration: none"
+            >Comprar agora</a
+          >
+        </p>
+      </div>
+    </div>
+    <!-- MAIN CONTENT (Hidden until login) -->
+    <div
+      id="app-wrapper"
+      class="h-full w-full overflow-auto hidden"
+      style="background: #f7f3ec"
+    >
+      <!-- HEADER -->
+      <header
+        class="sticky top-0 z-40 w-full no-print"
+        style="background: #2c1810; border-bottom: 2px solid #8b6914"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <a href="index.html" style="text-decoration: none">
+              <div class="flex items-center gap-2">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style="background: #8b6914"
+                >
+                  <span class="text-lg">🧠</span>
+                </div>
+                <div>
+                  <span
+                    class="font-display text-lg font-bold"
+                    style="color: #e8d5b5"
+                    >FuncionaMente</span
+                  >
+                  <p class="font-body text-xs" style="color: #c7b299">
+                    Ciências
+                  </p>
+                </div>
+              </div></a
+            >
+          </div>
+          <button
+            id="btn-print"
+            class="px-4 py-2 rounded-lg font-body text-sm font-semibold"
+            style="background: #8b6914; color: #fff"
+          >
+            🖨️ Imprimir PDF
+          </button>
+        </div>
+      </header>
+      <main class="max-w-6xl mx-auto px-4 py-8" role="main">
+        <div class="mb-8">
+          <h1
+            class="font-display text-3xl font-bold mb-2"
+            style="color: #2c1810"
+          >
+            Pacote Ciências
+          </h1>
+          <p class="font-body text-lg" style="color: #8b6914">
+            Corpo, Saúde e Ambiente
+          </p>
+          <p class="font-body text-sm mt-2" style="color: #6b5540">
+            18 atividades adaptadas alinhadas à BNCC
+          </p>
+        </div>
+        <div class="activity-container space-y-6 mb-6">
+          <!-- Atividade 1 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 1: Partes do Corpo Humano
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT101, EM13CNT102 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                👤 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Identifique e aponte as partes do corpo:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Ligue o nome à parte do corpo:
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Cabeça _____ a) Onde você caminha
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Braço _____ b) Onde bate o coração
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Peito _____ c) Onde você pensa
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Perna _____ d) Você levanta objetos com isso
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Barriga _____ e) Onde você sente fome
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Boneco articulado, imagens | ✓ Adaptação: Mostre em
+              seu próprio corpo
+            </p>
+          </div>
+          <!-- Atividade 2 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 2: Funções dos Órgãos dos Sentidos
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT102, EM13CNT103 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                👁️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue cada sentido ao que ele faz:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  👁️ Olho _____ a) Ouve os sons
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  👂 Ouvido _____ b) Sente o gosto
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  👃 Nariz _____ c) Sente cheiros
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  👅 Língua _____ d) Vê as coisas
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ✋ Mão _____ e) Sente quente/frio
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos sensoriais | ✓ Adaptação: Pratique cada
+              sentido
+            </p>
+          </div>
+          <!-- Atividade 3 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 3: Higiene Pessoal - Passo a Passo
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT201, EM13CNT202 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🚿 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Coloque em ordem as ações de higiene pessoal (1-5):
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ a) Enxugar com toalha
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ b) Fazer espuma com sabonete
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ c) Tirar a roupa
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ d) Enxaguar com água
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ____ e) Entrar no chuveiro
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Sequência em imagens | ✓ Adaptação: Use fotos
+              coloridas grandes
+            </p>
+          </div>
+          <!-- Atividade 4 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 4: Alimentação Saudável - Grupos Alimentares
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT203, EM13CNT204 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🍎 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue os alimentos ao seu grupo:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Frutas e Verduras:</strong> Maçã, Cenoura, Laranja,
+                  Alface
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Carnes e Proteínas:</strong> Frango, Ovo, Feijão,
+                  Peixe
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Cereais e Grãos:</strong> Arroz, Pão, Macarrão, Batata
+                </p>
+                <p class="font-body text-sm" style="color: #8b6914">
+                  <strong>Lácteos:</strong> Leite, Queijo, Iogurte, Manteiga
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens de alimentos em cores | ✓ Adaptação: Traga
+              alimentos reais
+            </p>
+          </div>
+          <!-- Atividade 5 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 5: Ciclo da Água na Natureza
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT301, EM13CNT302 |
+              <strong>Tempo:</strong> 35-45 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                💧 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete as frases sobre o ciclo da água:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>1. A água das chuvas cai em _______</strong>
+                  (rios/montanhas)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong
+                    >2. O sol aquece a água e ela _______ (sobe/desce)</strong
+                  >
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong
+                    >3. A água em forma de vapor sobe e forma _______</strong
+                  >
+                  (nuvens/chuva)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong
+                    >4. Quando a nuvem fica pesada, cai _______
+                    (neve/chuva)</strong
+                  >
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Diagrama colorido, experimento simples | ✓ Adaptação:
+              Faça evaporação com espelho
+            </p>
+          </div>
+          <!-- Atividade 6 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 6: Distinção Dia e Noite - Movimento da Terra
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT303, EM13CNT304 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ☀️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Separe atividades do DIA e da NOITE:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Atividades: Dormir, Brincar na rua, Ver estrelas, Ir à escola
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>DIA:</strong> ____________________
+                </p>
+                <p class="font-body text-sm" style="color: #8b6914">
+                  <strong>NOITE:</strong> ____________________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Globo terrestre, lanterna | ✓ Adaptação: Faça
+              demonstrate com globo
+            </p>
+          </div>
+          <!-- Atividade 7 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 7: Saúde Postural - Posição Correta
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT205, EM13CNT206 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🧍 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Marque as posturas CORRETAS com ✓ e as ERRADAS com ✗:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Sentar com as costas retas
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Debruçar sobre a mesa
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Pé apoiado no chão ao sentar
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Carregar mochila de um lado só
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ____ Distribuir o peso em ambos os pés
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens e demonstração | ✓ Adaptação: Pratique no
+              espelho
+            </p>
+          </div>
+          <!-- Atividade 8 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 8: Estados da Matéria - Sólido, Líquido, Gasoso
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT305, EM13CNT306 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🔷 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Classifique os materiais em seu estado:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Gelo - _________ (sólido/líquido/gasoso)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Água - _________ (sólido/líquido/gasoso)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Vapor - _________ (sólido/líquido/gasoso)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Ferro - _________ (sólido/líquido/gasoso)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Ar - _________ (sólido/líquido/gasoso)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Objetos de diferentes estados | ✓ Adaptação: Deixe
+              tocar e observar
+            </p>
+          </div>
+          <!-- Atividade 9 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 9: Classificação de Seres Vivos
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT307, EM13CNT308 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🦁 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Separe os seres vivos em ANIMAIS e PLANTAS:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Gato, Rosa, Cachorro, Árvore, Borboleta, Grama
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>ANIMAIS:</strong> ______________________
+                </p>
+                <p class="font-body text-sm" style="color: #8b6914">
+                  <strong>PLANTAS:</strong> ______________________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens de seres vivos | ✓ Adaptação: Observe no pátio
+              da escola
+            </p>
+          </div>
+          <!-- Atividade 10 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 10: Habitat dos Animais
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT309, EM13CNT310 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🏠 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue o animal ao seu habitat (onde vive):
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Peixe _____ a) Floresta
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Leão _____ b) Rio
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Pássaro _____ c) Árvore/Céu
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Sapo _____ d) Pântano/Água
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Cobra _____ e) Savana
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens de ambientes | ✓ Adaptação: Mostre
+              documentário
+            </p>
+          </div>
+          <!-- Atividade 11 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 11: Reciclagem e Coleta Seletiva
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT311, EM13CNT312 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ♻️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Coloque em cada caixa o tipo de lixo correto:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>🔴 Caixa Vermelha (Plástico):</strong> __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>🟢 Caixa Verde (Vidro):</strong> __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>🟡 Caixa Amarela (Metal):</strong> __________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>🔵 Caixa Azul (Papel):</strong> __________
+                </p>
+                <p class="font-body text-sm" style="color: #8b6914">
+                  <strong>🟤 Caixa Marrom (Orgânico):</strong> __________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Caixas coloridas com símbolos | ✓ Adaptação: Faça jogo
+              real de separação
+            </p>
+          </div>
+          <!-- Atividade 12 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 12: Importância da Água Potável
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT301, EM13CNT313 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                💧 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete as informações sobre a água:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong
+                    >1. Água potável é aquela que podemos _________</strong
+                  >
+                  (beber/poluir)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>2. A água é importante para _________</strong> (a
+                  vida/lixo)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>3. Devemos economizar água ao _________</strong>
+                  (desligar/deixar ligada)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong>4. Poluição da água prejudica _________</strong> (os
+                  peixes/ninguém)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Vídeos educativos | ✓ Adaptação: Converse sobre
+              economia de água
+            </p>
+          </div>
+          <!-- Atividade 13 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 13: Segurança e Prevenção de Acidentes
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT207, EM13CNT208 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                ⚠️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Marque o que é SEGURO (S) e PERIGOSO (P):
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Subir em cadeira instável
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Brincar com fogo
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Usar fone ao atravessar rua
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Olhar antes de atravessar
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ____ Tocar em fios soltos
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens de situações | ✓ Adaptação: Converse sobre
+              cada risco
+            </p>
+          </div>
+          <!-- Atividade 14 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 14: Órgãos dos Sentidos - Cuidados
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT209, EM13CNT210 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                👁️ EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Escreva como cuidar de cada sentido:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>OLHO:</strong> Não mexer nos olhos com as mãos sujas,
+                  usar ________________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>OUVIDO:</strong> Não colocar objetos no ouvido, não
+                  ouvir música muito ________________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>DENTE:</strong> Escovar os dentes ________________
+                  vezes por dia
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong>PELE:</strong> Usar protetor solar e ________________
+                  a pele suja
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Cartazes de higiene | ✓ Adaptação: Demonstre as
+              práticas
+            </p>
+          </div>
+          <!-- Atividade 15 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 15: Fotossíntese Simplificada
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT314, EM13CNT315 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🌱 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete as informações sobre as plantas:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>1. As plantas usam a _________ para crescer</strong>
+                  (luz solar/água)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong
+                    >2. As folhas verdes apanham a _________ do sol</strong
+                  >
+                  (cor/luz)
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong
+                    >3. As plantas produzem _________ que respiramos</strong
+                  >
+                  (oxigênio/gás)
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong
+                    >4. Uma planta perto da janela cresce mais porque _________
+                    luz</strong
+                  >
+                  (tem/não tem)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Plantas vivas, experimento | ✓ Adaptação: Observe
+              plantas na aula
+            </p>
+          </div>
+          <!-- Atividade 16 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 16: Cadeia Alimentar Simples
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT316, EM13CNT317 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🍃 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Coloque em ordem a cadeia alimentar:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Cadeia 1:
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  ____ Gato ____ Rato ____ Grão
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  Cadeia 2:
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  ____ Peixe ____ Alga ____ Pescador
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>Dica: Sempre começa com planta! 🌱</strong>
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens da cadeia alimentar | ✓ Adaptação: Use
+              fantoches
+            </p>
+          </div>
+          <!-- Atividade 17 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 17: Mudanças de Estações do Ano
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT318, EM13CNT319 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🍂 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue cada estação às suas características:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Primavera _____ a) Muito frio, pode neves
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Verão _____ b) Flores desabrocham
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  Outono _____ c) Muito quente, sol forte
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  Inverno _____ d) Folhas caem das árvores
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Imagens sazonais coloridas | ✓ Adaptação: Observe
+              mudanças na natureza
+            </p>
+          </div>
+          <!-- Atividade 18 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 18: Poluição e Qualidade do Ar
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13CNT320, EM13CNT321 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                💨 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Marque o que piora a qualidade do ar:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Fumaça de carro
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Árvores plantadas
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Fábricas poluindo
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Pessoas respirando
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  ____ Incêndios na floresta
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  ____ Parques e jardins
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Vídeos sobre poluição | ✓ Adaptação: Converse sobre
+              ações pessoais
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      // Configuração de senha para este pacote
+      const PACKAGE_PASSWORD = "ciencias2024"; // Mude para uma senha forte!
+      const KIWIFY_LINK = "https://kiwify.com.br/seu-link-ciencias"; // Coloque o link real do Kiwify
+
+      // Verifica se está autenticado ao carregar a página
+      function checkAuth() {
+        const isAuthenticated = sessionStorage.getItem("auth-ciencias");
+        if (isAuthenticated === "true") {
+          showContent();
+        }
+      }
+
+      function showContent() {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app-wrapper").classList.remove("hidden");
+      }
+
+      function hideContent() {
+        document.getElementById("login-screen").classList.remove("hidden");
+        document.getElementById("app-wrapper").classList.add("hidden");
+      }
+
+      function goHome() {
+        window.location.href = "index.html";
+      }
+
+      document.getElementById("btn-login").addEventListener("click", () => {
+        const password = document.getElementById("password-input").value;
+        if (password === PACKAGE_PASSWORD) {
+          sessionStorage.setItem("auth-ciencias", "true");
+          showContent();
+        } else {
+          alert("Senha incorreta! Tente novamente.");
+          document.getElementById("password-input").value = "";
+        }
+      });
+
+      document
+        .getElementById("password-input")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            document.getElementById("btn-login").click();
+          }
+        });
+
+      document.getElementById("btn-buy").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.open(KIWIFY_LINK, "_blank");
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Bloqueia impressão se não estiver autenticado
+      window.addEventListener("beforeprint", () => {
+        const isAuthenticated = sessionStorage.getItem("auth-ciencias");
+        if (isAuthenticated !== "true") {
+          alert("Você precisa estar autenticado para imprimir!");
+          return false;
+        }
+      });
+
+      // Verifica autenticação ao carregar
+      checkAuth();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9cc804760630ca14',t:'MTc3MDg1NjY0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

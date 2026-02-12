@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuncionaMente - Português</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Source Sans 3", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      #app-wrapper {
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .font-body {
+        font-family: "Source Sans 3", sans-serif;
+      }
+
+      #app-wrapper::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      #app-wrapper::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #app-wrapper::-webkit-scrollbar-thumb {
+        background: #c7b299;
+        border-radius: 4px;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .activity-full:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .login-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+
+      .login-container.hidden {
+        display: none;
+      }
+
+      .login-box {
+        background: #fffdf8;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .answer-box {
+        min-height: 60px;
+        border: 2px dashed #c7b299;
+        border-radius: 8px;
+        background: #fafaf8;
+      }
+
+      .exercise-section {
+        background: #f5eed9;
+        border-left: 4px solid #8b6914;
+        padding: 12px;
+        border-radius: 4px;
+        margin: 12px 0;
+      }
+
+      .btn-primary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139, 105, 20, 0.3);
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+
+        * {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        html,
+        body,
+        #app-wrapper {
+          background: white !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        main {
+          max-width: 100% !important;
+          padding: 0 15mm !important;
+        }
+
+        .activity-full {
+          page-break-inside: avoid !important;
+          margin-bottom: 10mm !important;
+          padding: 10mm !important;
+          border: 1px solid #ddd !important;
+        }
+
+        .activity-full h3 {
+          font-size: 13pt !important;
+          margin-bottom: 5mm !important;
+        }
+
+        .activity-full p,
+        .font-body {
+          font-size: 10pt !important;
+          margin-bottom: 2mm !important;
+        }
+
+        .exercise-section {
+          margin: 5mm 0 !important;
+          padding: 5mm !important;
+        }
+
+        .answer-box {
+          min-height: 25mm !important;
+          margin: 4mm 0 !important;
+        }
+
+        header {
+          margin-bottom: 15mm !important;
+        }
+
+        button {
+          display: none !important;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.17"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body class="h-full">
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container">
+      <div class="login-box">
+        <div class="text-center mb-6">
+          <span class="text-5xl block mb-3">🔐</span>
+          <h2 class="font-display text-2xl font-bold" style="color: #2c1810">
+            Acesso ao Pacote
+          </h2>
+          <p class="font-body text-sm mt-2" style="color: #8b6914">Português</p>
+        </div>
+        <p class="font-body text-sm mb-6" style="color: #4a3728">
+          Digite a senha fornecida após a compra para acessar este pacote.
+        </p>
+        <div class="mb-4">
+          <label
+            for="password-input"
+            class="font-body text-sm font-semibold block mb-2"
+            style="color: #2c1810"
+            >Senha:</label
+          >
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Digite a senha"
+            class="w-full px-4 py-3 rounded-lg border-2 font-body text-sm"
+            style="border-color: #e8d5b5; background: #fafaf8"
+          />
+        </div>
+        <button
+          id="btn-login"
+          class="btn-primary w-full py-3 rounded-lg font-body font-semibold mb-3"
+          style="background: #8b6914; color: #fff"
+        >
+          ✓ Acessar
+        </button>
+        <button
+          onclick="goHome()"
+          class="w-full py-3 rounded-lg font-body font-semibold"
+          style="background: #e8d5b5; color: #2c1810"
+        >
+          ← Voltar
+        </button>
+        <p class="font-body text-xs text-center mt-4" style="color: #6b5540">
+          Não tem acesso?
+          <a
+            href="#"
+            id="btn-buy"
+            style="color: #8b6914; font-weight: bold; text-decoration: none"
+            >Comprar agora</a
+          >
+        </p>
+      </div>
+    </div>
+    <!-- MAIN CONTENT (Hidden until login) -->
+    <div
+      id="app-wrapper"
+      class="h-full w-full overflow-auto hidden"
+      style="background: #f7f3ec"
+    >
+      <!-- HEADER -->
+      <header
+        class="sticky top-0 z-40 w-full no-print"
+        style="background: #2c1810; border-bottom: 2px solid #8b6914"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <a href="index.html" style="text-decoration: none">
+              <div class="flex items-center gap-2">
+                <div
+                  class="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style="background: #8b6914"
+                >
+                  <span class="text-lg">🧠</span>
+                </div>
+                <div>
+                  <span
+                    class="font-display text-lg font-bold"
+                    style="color: #e8d5b5"
+                    >FuncionaMente</span
+                  >
+                  <p class="font-body text-xs" style="color: #c7b299">
+                    Português
+                  </p>
+                </div>
+              </div></a
+            >
+          </div>
+          <button
+            id="btn-print"
+            class="px-4 py-2 rounded-lg font-body text-sm font-semibold"
+            style="background: #8b6914; color: #fff"
+          >
+            🖨️ Imprimir PDF
+          </button>
+        </div>
+      </header>
+      <main class="max-w-6xl mx-auto px-4 py-8" role="main">
+        <div class="mb-8">
+          <h1
+            class="font-display text-3xl font-bold mb-2"
+            style="color: #2c1810"
+          >
+            Pacote Português
+          </h1>
+          <p class="font-body text-lg" style="color: #8b6914">
+            Leitura, Escrita e Comunicação Funcional
+          </p>
+          <p class="font-body text-sm mt-2" style="color: #6b5540">
+            12 atividades adaptadas alinhadas à BNCC
+          </p>
+        </div>
+        <div class="activity-container space-y-6 mb-6">
+          <!-- Atividade 1 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 1: Leitura de Instruções do Dia a Dia
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP01, EM13LP02 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Leia a instrução e responda:
+              </p>
+              <p
+                class="font-body text-sm p-3 mb-4"
+                style="background: #fff; border-radius: 6px; color: #2c1810"
+              >
+                <strong>"PERIGO: Superfície quente. Não tocar."</strong>
+              </p>
+              <p class="font-body text-sm mb-3" style="color: #4a3728">
+                <strong>1. Onde você pode ver esse aviso?</strong>
+              </p>
+              <div class="answer-box mb-3"></div>
+              <p class="font-body text-sm mb-3" style="color: #4a3728">
+                <strong>2. O que você NÃO deve fazer?</strong>
+              </p>
+              <div class="answer-box mb-3"></div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Cartões impressos, avisos reais | ✓ Adaptação: Use
+              imagens ao lado do texto
+            </p>
+          </div>
+          <!-- Atividade 2 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 2: Escrita de Identificação Pessoal
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP13, EM13LP14 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Preencha o formulário com seus dados:
+              </p>
+              <div
+                style="
+                  background: #fff;
+                  padding: 12px;
+                  border-radius: 6px;
+                  border: 1px solid #e8d5b5;
+                "
+              >
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Nome completo:</strong>
+                </p>
+                <div class="answer-box mb-4"></div>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Data de nascimento:</strong>
+                </p>
+                <div class="answer-box mb-4"></div>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Endereço:</strong>
+                </p>
+                <div class="answer-box mb-4"></div>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Telefone:</strong>
+                </p>
+                <div class="answer-box"></div>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Formulário estruturado | ✓ Adaptação: Forneça linha
+              guia para escrita
+            </p>
+          </div>
+          <!-- Atividade 3 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 3: Leitura Funcional de Textos Curtos
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP03, EM13LP04 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-3" style="color: #4a3728">
+                Leia a notícia e responda:
+              </p>
+              <p
+                class="font-body text-sm p-3 mb-4"
+                style="background: #fff; border-radius: 6px; color: #2c1810"
+              >
+                <strong>Chuva traz alívio ao calor em São Paulo</strong
+                ><br /><br />
+                A chuva chegou ontem à noite. A temperatura caiu 5 graus. As
+                pessoas saíram para aproveitar o clima mais fresco. Parques e
+                praças ficaram cheios.
+              </p>
+              <p class="font-body text-sm mb-2" style="color: #4a3728">
+                <strong>1. Qual é o assunto da notícia?</strong>
+              </p>
+              <div class="answer-box mb-3"></div>
+              <p class="font-body text-sm mb-2" style="color: #4a3728">
+                <strong>2. Quanto a temperatura caiu?</strong>
+              </p>
+              <div class="answer-box mb-3"></div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Textos autênticos, jornais | ✓ Adaptação: Destaque as
+              palavras-chave
+            </p>
+          </div>
+          <!-- Atividade 4 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 4: Comunicação em Situações Simples
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP06, EM13LP09 |
+              <strong>Tempo:</strong> 20-25 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🗣️ EXERCÍCIO PRÁTICO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Pratique diálogos:
+              </p>
+              <div
+                style="
+                  background: #fff;
+                  padding: 12px;
+                  border-radius: 6px;
+                  margin-bottom: 12px;
+                "
+              >
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Situação 1: Na Farmácia</strong>
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Farmacêutico:</strong> "Olá! Posso ajudar?"
+                </p>
+                <p class="font-body text-sm mb-4" style="color: #4a3728">
+                  Você responde: ________________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Situação 2: No Ônibus</strong>
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  <strong>Motorista:</strong> "Qual é o seu destino?"
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Você responde: ________________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Cartões de diálogo, roleplay | ✓ Adaptação: Pratique
+              antes em duplas
+            </p>
+          </div>
+          <!-- Atividade 5 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 5: Escrita de Bilhetes e Recados
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP15, EM13LP16 |
+              <strong>Tempo:</strong> 25-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete o bilhete:
+              </p>
+              <div
+                style="
+                  background: #fff;
+                  padding: 12px;
+                  border-radius: 6px;
+                  border: 2px dashed #8b6914;
+                  text-align: center;
+                "
+              >
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  BILHETE
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Olá _____________,
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Hoje não vou poder ir porque _____________.
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Volto amanhã!
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Abraços,<br />
+                  _____________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Modelo estruturado em cartaz | ✓ Adaptação: Forneça
+              palavras-chave
+            </p>
+          </div>
+          <!-- Atividade 6 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 6: Leitura de Símbolos e Sinais
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP05, EM13LP07 |
+              <strong>Tempo:</strong> 20-25 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Ligue o símbolo ao seu significado:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-4" style="color: #2c1810">
+                  <strong>🚶 ________</strong> a) Homem
+                </p>
+                <p class="font-body text-sm mb-4" style="color: #2c1810">
+                  <strong>🚺 ________</strong> b) Saída de emergência
+                </p>
+                <p class="font-body text-sm mb-4" style="color: #2c1810">
+                  <strong>♿ ________</strong> c) Mulher
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong>🚪 ________</strong> d) Acessibilidade
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Símbolos impressos em cores | ✓ Adaptação: Use
+              símbolos reais do espaço
+            </p>
+          </div>
+          <!-- Atividade 7 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 7: Discussão e Expressão de Opiniões
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP10, EM13LP11 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🗣️ EXERCÍCIO DE DISCUSSÃO
+              </p>
+              <p class="font-body text-sm mb-3" style="color: #4a3728">
+                Responda com sua opinião:
+              </p>
+              <p class="font-body text-sm mb-2" style="color: #2c1810">
+                <strong>1. Qual é seu esporte preferido? Por quê?</strong>
+              </p>
+              <div class="answer-box mb-4"></div>
+              <p class="font-body text-sm mb-2" style="color: #2c1810">
+                <strong>2. Que tipo de alimento você gosta mais?</strong>
+              </p>
+              <div class="answer-box mb-4"></div>
+              <p class="font-body text-sm mb-2" style="color: #2c1810">
+                <strong>3. O que você faz no fim de semana?</strong>
+              </p>
+              <div class="answer-box"></div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Temas conversacionais em cartões | ✓ Adaptação: Faça
+              em grupo, um por vez
+            </p>
+          </div>
+          <!-- Atividade 8 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 8: Leitura de Números e Valores
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP02, EM13LP08 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Leia e escreva o número por extenso:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>1. R$ 25,00 = ________________</strong>
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>2. O número 18 = ________________</strong>
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #2c1810">
+                  <strong>3. A data 31/12 = ________________</strong>
+                </p>
+                <p class="font-body text-sm" style="color: #2c1810">
+                  <strong>4. Quantidade 7 pessoas = ________________</strong>
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Material autêntico (cardápios, preços) | ✓ Adaptação:
+              Mostre exemplos antes
+            </p>
+          </div>
+          <!-- Atividade 9 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 9: Escrita de Respostas Simples
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP13, EM13LP17 |
+              <strong>Tempo:</strong> 25-35 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Responda com frases completas:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>1. Como é seu nome?</strong>
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: Meu nome é ________________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>2. Qual é sua cor preferida?</strong>
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Resposta: Minha cor preferida é ________________
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #2c1810">
+                  <strong>3. Onde você mora?</strong>
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Resposta: Eu moro em ________________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Fichas de perguntas com espaço | ✓ Adaptação: Copie a
+              frase modelo
+            </p>
+          </div>
+          <!-- Atividade 10 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 10: Leitura de Mensagens de Texto
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP18, EM13LP19 |
+              <strong>Tempo:</strong> 20-30 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-3" style="color: #4a3728">
+                Leia as mensagens e responda:
+              </p>
+              <div
+                style="
+                  background: #e3f2fd;
+                  padding: 10px;
+                  border-radius: 6px;
+                  margin-bottom: 12px;
+                "
+              >
+                <p class="font-body text-xs mb-2" style="color: #1976d2">
+                  <strong>João (09:30)</strong>
+                </p>
+                <p class="font-body text-sm" style="color: #1976d2">
+                  "Oi! Tudo bem? Você vem ao mercado comigo?"
+                </p>
+              </div>
+              <p class="font-body text-sm mb-3" style="color: #2c1810">
+                <strong>O que João está perguntando?</strong>
+              </p>
+              <div class="answer-box mb-4"></div>
+              <div
+                style="
+                  background: #f3e5f5;
+                  padding: 10px;
+                  border-radius: 6px;
+                  margin-bottom: 12px;
+                "
+              >
+                <p class="font-body text-xs mb-2" style="color: #7b1fa2">
+                  <strong>Maria (14:15)</strong>
+                </p>
+                <p class="font-body text-sm" style="color: #7b1fa2">
+                  "Estou chegando. Vejo você em 10 minutos!"
+                </p>
+              </div>
+              <p class="font-body text-sm mb-3" style="color: #2c1810">
+                <strong>Quando Maria chega?</strong>
+              </p>
+              <div class="answer-box"></div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Exemplos de mensagens de texto | ✓ Adaptação: Use
+              cores para visual
+            </p>
+          </div>
+          <!-- Atividade 11 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 11: Estrutura de Diálogos Funcionais
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP06, EM13LP12 |
+              <strong>Tempo:</strong> 30-40 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                🗣️ EXERCÍCIO PRÁTICO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Complete o diálogo na padaria:
+              </p>
+              <div style="background: #fff; padding: 12px; border-radius: 6px">
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Vendedor:</strong> "Olá! Bem-vindo! O que você quer?"
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Você: ___________________________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Vendedor:</strong> "Temos pão francês, bolo e
+                  biscoito. Quanto quer?"
+                </p>
+                <p class="font-body text-sm mb-3" style="color: #4a3728">
+                  Você: ___________________________
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #8b6914">
+                  <strong>Vendedor:</strong> "Pronto! Vai ser R$ 8,00. Mais
+                  alguma coisa?"
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  Você: ___________________________
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Diálogos modelados | ✓ Adaptação: Pratique com
+              fantoches antes
+            </p>
+          </div>
+          <!-- Atividade 12 -->
+          <div
+            class="activity-full p-6 rounded-xl"
+            style="background: #fffdf8; border: 1px solid #e8d5b5"
+          >
+            <h3
+              class="font-display text-lg font-bold mb-2"
+              style="color: #2c1810"
+            >
+              Atividade 12: Redação de Lista de Compras
+            </h3>
+            <p class="font-body text-xs mb-3" style="color: #8b6914">
+              <strong>BNCC:</strong> EM13LP15, EM13LP20 |
+              <strong>Tempo:</strong> 20-25 min
+            </p>
+            <div class="exercise-section">
+              <p
+                class="font-body text-sm font-semibold mb-3"
+                style="color: #2c1810"
+              >
+                📋 EXERCÍCIO
+              </p>
+              <p class="font-body text-sm mb-4" style="color: #4a3728">
+                Faça uma lista de compras para a semana:
+              </p>
+              <div
+                style="
+                  background: #fff;
+                  padding: 12px;
+                  border-radius: 6px;
+                  border: 2px solid #8b6914;
+                "
+              >
+                <p
+                  class="font-body text-sm mb-4"
+                  style="color: #2c1810; text-align: center"
+                >
+                  <strong>LISTA DE COMPRAS</strong>
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  ☐ __________________ (quantidade)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  ☐ __________________ (quantidade)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  ☐ __________________ (quantidade)
+                </p>
+                <p class="font-body text-sm mb-2" style="color: #4a3728">
+                  ☐ __________________ (quantidade)
+                </p>
+                <p class="font-body text-sm" style="color: #4a3728">
+                  ☐ __________________ (quantidade)
+                </p>
+              </div>
+            </div>
+            <p class="font-body text-xs" style="color: #6b5540">
+              ✓ Recursos: Modelo estruturado | ✓ Adaptação: Mostre imagens dos
+              produtos
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      // Configuração de senha para este pacote
+      const PACKAGE_PASSWORD = "portugues2024"; // Mude para uma senha forte!
+      const KIWIFY_LINK = "https://kiwify.com.br/seu-link-portugues"; // Coloque o link real do Kiwify
+
+      // Verifica se está autenticado ao carregar a página
+      function checkAuth() {
+        const isAuthenticated = sessionStorage.getItem("auth-portugues");
+        if (isAuthenticated === "true") {
+          showContent();
+        }
+      }
+
+      function showContent() {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app-wrapper").classList.remove("hidden");
+      }
+
+      function hideContent() {
+        document.getElementById("login-screen").classList.remove("hidden");
+        document.getElementById("app-wrapper").classList.add("hidden");
+      }
+
+      function goHome() {
+        window.location.href = "index.html";
+      }
+
+      document.getElementById("btn-login").addEventListener("click", () => {
+        const password = document.getElementById("password-input").value;
+        if (password === PACKAGE_PASSWORD) {
+          sessionStorage.setItem("auth-portugues", "true");
+          showContent();
+        } else {
+          alert("Senha incorreta! Tente novamente.");
+          document.getElementById("password-input").value = "";
+        }
+      });
+
+      document
+        .getElementById("password-input")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            document.getElementById("btn-login").click();
+          }
+        });
+
+      document.getElementById("btn-buy").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.open(KIWIFY_LINK, "_blank");
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Bloqueia impressão se não estiver autenticado
+      window.addEventListener("beforeprint", () => {
+        const isAuthenticated = sessionStorage.getItem("auth-portugues");
+        if (isAuthenticated !== "true") {
+          alert("Você precisa estar autenticado para imprimir!");
+          return false;
+        }
+      });
+
+      // Verifica autenticação ao carregar
+      checkAuth();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9cc75b95736ef25d',t:'MTc3MDg0OTcyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
